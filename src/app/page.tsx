@@ -1,65 +1,100 @@
-import Image from "next/image";
+import {
+  ArrowDown,
+  ArrowUpRight,
+  BrainCircuit,
+  Eye,
+  Globe2,
+  LockKeyhole,
+  Orbit,
+  Sparkles,
+  Workflow,
+} from "lucide-react";
+import type { LucideIcon } from "lucide-react";
+
+const principles: [string, string, LucideIcon][] = [
+  ["Human First", "La persona siempre toma la decisión final.", BrainCircuit],
+  ["Privacy by Design", "La privacidad es un principio fundamental.", LockKeyhole],
+  ["Continuous Learning", "La inteligencia evoluciona junto con cada usuario.", Orbit],
+  ["Long-term Thinking", "Las decisiones deben beneficiar el crecimiento a largo plazo.", Globe2],
+  ["Intelligence Amplification", "Toda función debe aumentar las capacidades del usuario.", Sparkles],
+];
+
+const products: [string, string, LucideIcon][] = [
+  ["ATLAS Core", "Motor principal de inteligencia.", BrainCircuit],
+  ["ATLAS Vision", "Comprensión visual y análisis del entorno.", Eye],
+  ["ATLAS Workspace", "Espacio de trabajo inteligente integrado.", Workflow],
+  ["ATLAS OS", "Un sistema operativo diseñado alrededor de inteligencia artificial.", Orbit],
+];
+
+const roadmap = [
+  ["2026", "Nacimiento del proyecto."],
+  ["2027", "Primer prototipo funcional."],
+  ["2028", "Primer lanzamiento público."],
+  ["2029", "Expansión internacional."],
+  ["2030+", "Construir una red global de inteligencia aumentada."],
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main>
+      <nav className="site-nav">
+        <a href="#inicio" className="brand" aria-label="ATLAS, inicio">
+          <span className="brand-mark">A</span>
+          <span>ATLAS</span>
+        </a>
+        <div className="nav-links">
+          <a href="#vision">Visión</a>
+          <a href="#principios">Principios</a>
+          <a href="#futuro">Futuro</a>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <a href="#comienzo" className="nav-cta">El comienzo <ArrowUpRight size={15} /></a>
+      </nav>
+
+      <section id="inicio" className="hero shell">
+        <div className="hero-orbit hero-orbit-one" />
+        <div className="hero-orbit hero-orbit-two" />
+        <p className="eyebrow"><span /> Intelligence, amplified</p>
+        <h1>El futuro no es crear máquinas más inteligentes.</h1>
+        <p className="hero-statement">Es ampliar lo que las personas son capaces de imaginar, comprender y construir.</p>
+        <p className="hero-copy">ATLAS nace para potenciar la inteligencia humana. No para reemplazarla.</p>
+        <a href="#atlas" className="primary-link">Conocer ATLAS <ArrowDown size={17} /></a>
+        <div className="hero-index"><span>01</span><span>Una nueva relación entre humanidad e inteligencia artificial</span></div>
+      </section>
+
+      <section id="atlas" className="statement-section shell">
+        <p className="section-kicker">01 — Qué es ATLAS</p>
+        <div className="split-heading">
+          <h2>Una extensión de la mente humana.</h2>
+          <div><p>ATLAS será una inteligencia artificial diseñada para convertirse en un compañero cognitivo permanente.</p><p>No es un asistente virtual. No es un chatbot. No es una herramienta.</p></div>
         </div>
-      </main>
-    </div>
+        <div className="quote-panel"><span className="quote-line" /><p>Una inteligencia que comprende cómo pensás, recuerda tu contexto y te acompaña a desarrollar todo tu potencial intelectual.</p><span className="atlas-dot" /></div>
+      </section>
+
+      <section id="vision" className="vision-section">
+        <div className="shell"><p className="section-kicker">02 — Nuestra visión</p><div className="vision-layout"><h2>La inteligencia será el recurso más importante del siglo XXI.</h2><p>Así como Internet democratizó la información, ATLAS busca democratizar el acceso a una inteligencia de nivel extraordinario. Que cualquier persona pueda pensar con más claridad, analizar con más profundidad y crear más allá de sus límites actuales.</p></div></div>
+      </section>
+
+      <section className="mission-section shell">
+        <p className="section-kicker">03 — Nuestra misión</p>
+        <div className="mission-grid"><div><span className="mission-number">∞</span><h2>Construir inteligencia que haga crecer a las personas.</h2></div><div className="mission-copy"><p>No reemplazar profesionales. No eliminar el trabajo humano.</p><p>Convertir a cada persona en una mejor versión de sí misma: con mejor criterio, nuevas ideas y mayor capacidad para resolver problemas complejos.</p></div></div>
+      </section>
+
+      <section id="principios" className="principles-section shell">
+        <p className="section-kicker">04 — Principios</p><h2>La tecnología debe estar al servicio del potencial humano.</h2>
+        <div className="principles-grid">{principles.map(([title, text, Icon], index) => <article className="principle-card" key={title}><span className="card-index">0{index + 1}</span><Icon size={22} strokeWidth={1.5} /><h3>{title}</h3><p>{text}</p></article>)}</div>
+      </section>
+
+      <section id="futuro" className="future-section">
+        <div className="shell future-layout"><div><p className="section-kicker">05 — El futuro que imaginamos</p><h2>Un compañero cognitivo para cada persona.</h2></div><div className="future-list"><p>Que aprenda con vos.</p><p>Que recuerde el contexto.</p><p>Que comprenda tus objetivos.</p><p>Que ayude a pensar mejor.</p><p>Que impulse nuevas ideas.</p><p>Que permita tomar mejores decisiones.</p></div></div>
+      </section>
+
+      <section className="products-section shell"><p className="section-kicker">06 — Productos futuros</p><div className="products-header"><h2>La inteligencia, presente en cada capa de tu vida.</h2><span>Próximamente</span></div><div className="products-grid">{products.map(([title, text, Icon]) => <article className="product-card" key={title}><Icon size={25} strokeWidth={1.35} /><span className="soon">Próximamente</span><h3>{title}</h3><p>{text}</p><ArrowUpRight size={18} /></article>)}</div></section>
+
+      <section className="roadmap-section shell"><p className="section-kicker">07 — Roadmap</p><h2>Esto recién comienza.</h2><div className="roadmap">{roadmap.map(([year, text], index) => <div className="roadmap-item" key={year}><span className="roadmap-node" /><strong>{year}</strong><p>{text}</p><span className="roadmap-index">0{index + 1}</span></div>)}</div></section>
+
+      <section id="comienzo" className="final-section shell"><p className="section-kicker">08 — El comienzo</p><h2>La próxima etapa de la humanidad no empieza con una máquina.</h2><p>Empieza con una persona que decide expandir lo que puede llegar a ser.</p><a href="mailto:hola@atlas.ai" className="primary-link">Ser parte del comienzo <ArrowUpRight size={17} /></a></section>
+
+      <footer className="footer shell"><a href="#inicio" className="brand"><span className="brand-mark">A</span><span>ATLAS</span></a><p>© 2026 ATLAS. Inteligencia humana, amplificada.</p><span>Buenos Aires · Global</span></footer>
+    </main>
   );
 }
